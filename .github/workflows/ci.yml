@@ -1,4 +1,5 @@
 # GitHub Actions CI Workflow (`.github/workflows/ci.yml`)
+name: CI
 
 on:
   push:
