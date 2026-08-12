@@ -23,6 +23,9 @@ lib/
     theme/                # Material 3 theme + color tokens
     utils/                # Pure logic (e.g. typing_calculator.dart)
   features/
+    dashboard/
+      domain/               # DashboardModule registry (id, icon, route, availability)
+      presentation/         # Nav rail, launcher grid, shell, home screen
     english_typing/
       data/                # Models + repository implementation (SQLite)
       domain/              # Repository interface (abstraction boundary)
@@ -32,6 +35,16 @@ lib/
 Each feature owns its full stack (data/domain/presentation) and depends
 on `core/` — never the other way around. New modules should mirror the
 `english_typing/` folder shape.
+
+Navigation is a single `ShellRoute` (`core/router/app_router.dart`)
+wrapping every screen in `DashboardShell`, which renders the persistent
+nav rail. To add a module: build its feature folder, register its route
+in `AppRouter`, then add one entry to `DashboardModule.all`
+(`features/dashboard/domain/dashboard_module.dart`) — it'll appear in
+both the rail and the home-screen launcher grid automatically. Until
+that entry gets a `route`, it renders disabled with a "coming soon"
+badge instead of being hidden, so the full planned module list is
+always visible.
 
 ## Getting started
 
@@ -88,12 +101,11 @@ the app.
 
 See `CHANGELOG.md` for what's shipped. Planned next, in dependency order:
 
-1. Dashboard shell (navigation rail, module launcher)
-2. Hindi Typing (Unicode Mangal → Remington/KrutiDev/Inscript layouts)
-3. Reports & Analytics (fl_chart + PDF export)
-4. Mock Tests (configurable exam presets)
-5. Stenography (audio dictation)
-6. License Manager, Auto Updater, Windows installer
+1. Hindi Typing (Unicode Mangal → Remington/KrutiDev/Inscript layouts)
+2. Reports & Analytics (fl_chart + PDF export)
+3. Mock Tests (configurable exam presets)
+4. Stenography (audio dictation)
+5. License Manager, Auto Updater, Windows/macOS installers
 
 ## Platform notes
 

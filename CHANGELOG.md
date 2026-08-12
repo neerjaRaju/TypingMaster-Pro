@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 ### Added
+- **Dashboard shell (navigation rail, module launcher):**
+  - `DashboardModule` registry (`features/dashboard/domain/`) — single
+    source of truth mapping each of the spec's modules to an id, icon,
+    description, and (once implemented) a route.
+  - `DashboardNavRail` — persistent left nav; unavailable modules render
+    disabled with a "coming soon" badge rather than being hidden.
+  - `ModuleLauncherGrid` + `DashboardHomeScreen` — card-grid landing
+    page at `/`.
+  - `DashboardShell` wraps every route via a single `go_router`
+    `ShellRoute`, so the rail persists across navigation instead of
+    rebuilding per screen.
+  - App now boots into the dashboard home screen; English Typing moved
+    to `/english-typing` as the first live module.
+  - Unit tests for `DashboardModule.all` data integrity (no duplicate
+    ids, availability matches route presence).
 - macOS as a second supported desktop target alongside Windows:
   - CI now builds and uploads artifacts for macOS in addition to
     Windows, and packages both on tagged releases.
@@ -34,10 +49,9 @@ All notable changes to this project are documented in this file.
 - `analysis_options.yaml`, `.gitignore`, `README.md`.
 
 ### Known gaps (tracked for follow-up)
-- Dashboard/navigation shell not yet built; app currently boots straight
-  into English Typing.
 - No seed data — `paragraphs` table is empty until an import/seeding
   feature is added.
 - Hindi Typing, Stenography, Mock Tests, Reports, License Manager, Auto
-  Updater, and Windows installer are not yet implemented.
+  Updater, and installers are not yet implemented (they appear disabled
+  in the dashboard as "coming soon").
 - Widget/integration tests not yet added (unit tests only so far).
